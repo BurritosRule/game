@@ -1,8 +1,6 @@
 package com.github.game.run;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
 
 import org.jline.reader.EndOfFileException;
 import org.jline.reader.LineReader;
@@ -22,10 +20,8 @@ import com.github.game.state.GameState;
 import com.github.game.state.GameStatePersistence;
 import com.github.game.ui.ActionExecuter;
 import com.github.game.ui.InfoBannerRenderer;
-import com.github.game.ui.LocationDescriptionRenderer;
 import com.github.game.ui.MenuRenderer;
 import com.github.game.ui.UiBuilder;
-import com.github.game.world.Action;
 import com.github.game.world.Location;
 import com.github.game.world.LocationFactory;
 import com.github.game.world.World;
@@ -70,19 +66,13 @@ public class Run {
     menuController.addMenu(menu);
 
     InfoBannerRenderer infoBannerRenderer = new InfoBannerRenderer(terminal);
-    LocationDescriptionRenderer locationDescriptionRenderer = new LocationDescriptionRenderer(terminal);
     MenuRenderer menuRenderer = new MenuRenderer(terminal);
     ActionExecuter actionExecuter = new ActionExecuter(reader);
-
-    Map<String, Action> actions = new HashMap<>();
 
     while (true) {
       try {
         infoBannerRenderer.render(player);
-        // locationDescriptionRenderer.render(location);
-        actions = menuRenderer.render(menuController.peekLastMenu());
-        actionExecuter.executeAction(actions);
-        ;
+        actionExecuter.executeAction(menuRenderer.render(menuController.peekLastMenu()));
       } catch (UserInterruptException e) {
 
       } catch (EndOfFileException e) {
